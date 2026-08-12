@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turni · Gruppo Giovani Avis Corinaldo</title>
+<style>
+:root{
+  --paper:#FFFFFF;
+  --paper-2:#EAF7FC;
+  --ink:#0F2D38;
+  --ink-soft:#4C7885;
+  --navy:#0A7EA8;
+  --red:#FF6A13;
+  --red-ink:#C24E00;
+  --amber:#FFFFFF;
+  --amber-text:#0A7EA8;
+  --teal:#22A559;
+  --slate:#1AB0E8;
+  --line:#BFE7F2;
+  --white:#FFFFFF;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--paper);
+  background-image:
+    linear-gradient(var(--paper) 0%, var(--paper) 100%);
+  color:var(--ink);
+  font-family:'Century Gothic','CenturyGothic','Apple Gothic',sans-serif;
+  min-height:100vh;
+  padding-bottom:60px;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px;}
+
+/* ===== HEADER : duty board strip ===== */
+header.board{
+  background:var(--navy);
+  color:var(--paper);
+  border-bottom:6px solid var(--red);
+  padding:22px 0 18px;
+}
+header.board .inner{max-width:920px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;}
+.brand-tag{
+  font-family:'Century Gothic','CenturyGothic','Apple Gothic',sans-serif;
+  font-size:11px;
+  letter-spacing:.18em;
+  color:#FFD9B0;
+  text-transform:uppercase;
+  margin:0 0 6px;
+}
+h1.title{
+  font-family:'Century Gothic','CenturyGothic','Apple Gothic',sans-serif;
+  font-weight:700;
+  font-size:clamp(26px,4vw,36px);
+  text-transform:uppercase;
+  letter-spacing:.02em;
+  margin:0;
+  line-height:1.05;
+}
+h1.title span{color:var(--red);}
+.subtitle{font-size:13px;color:#E3F6FF;margin-top:6px;}
+.mode-toggle{
+  display:flex;gap:8px;
+}
+.mode-btn{
+  font-family:'Century Gothic','CenturyGothic','Apple Gothic',sans-serif;
+  font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  background:transparent;border:1px solid rgba(255,255,255,.35);
+  color:var(--paper);padding:9px 14px;border-radius:2px;cursor:pointer;
+  transition:.15s;
+}
+.mode-btn:hover{background:rgba(255,255,255,.1);}
+.mode-btn.active{background:var(--red);border-color:var(--red);color:#fff;}
+.anpas-logo{
+  height:52px;width:52px;object-fit:contain;background:#fff;border-radius:50%;
+  padding:4px;box-shadow:0 0 0 2px rgba(255,255,255,.5);
+}
+
+/* ===== TABS CONTENT ===== */
+main{padding-top:26px;}
+section{display:none;}
+section.visible{display:block;}
+
+/* ===== Calendar ===== */
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.cal-nav{display:flex;align-items:center;gap:10px;}
+.cal-nav button{
+  background:var(--white);border:1px solid var(--line);width:34px;height:34px;
+  border-radius:2px;cursor:pointer;font-size:16px;color:var(--navy);font-weight:600;
+}
+.cal-nav button:hover{background:var(--paper-2);}
+.cal-month{
+  font-family:'Century Gothic','CenturyGothic','Apple Gothic',sans-serif;font-weight:600;font-size:20px;text-transform:uppercase;
+  letter-spacing:.03em;color:var(--navy);min-width:180px;text-align:center;
+}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--ink-soft);font-family:'Century Gothic','CenturyGothic','Apple Gothic',sans-serif;}
+.legend .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;position:relative;top:-1px;}
+
+.grid{
+  display:grid;grid-template-columns:repeat(7,1fr);
+  border:1px solid var(--line);background:var(--line);
+  gap:1px;border-radius:3px;overflow:hidden;margin-bottom:26px;
+}
+.grid .dow{background:var(--navy);color:var(--paper);font-family:'Century Gothic','CenturyGothic','Apple Gothic',sans-serif;
+  font-size:10px;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 0;}
+.day{background:var(--white);min-height:78px;padding:6px 6px 8px;position:relative;cursor:default;}
+.day.other{background:#F6FCFE;color:#9FC3CE;}
+.day .num{font-family:'Century Gothic','CenturyGothic','Apple Gothic',sans-serif;font-size:12px;color:var(--ink-soft);}
+.day.today .num{
+  background:var(--navy);color:var(--paper);border-radius:50%;
+  width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-weight:600;
+}
+.chip{
+  margin-top:4px;font-size:10.5px;padding:2px 5px;border-radius:2px;color:#fff;
+  cursor:pointer;line-height:1.3;font-weight:600;letter-spacing:.01em;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.chip.warn{box-shadow:0 0 0 2px var(--red) inset;}
+.chip.tManifestazione{background:var(--red);}
+.chip.tRiunione{background:var(--slate);}
+.chip.tEsercitazione{background:var(--teal);}
+.chip.tFormazione{background:var(--amber);color:var(--amber-text);box-shadow:0 0 0 1.5px var(--navy) inset;}
+
+/* ===== Event cards ===== */
+.section-label{
+  font-family:'Century Gothic','CenturyGothic','Apple Gothic',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-soft);margin:0 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px;
+}
+.card{
+  background:var(--white);border:1px solid var(--line);border-radius:3px;margin-bottom:14px;overflow:hidden;
+}
+.card-head{padding:14px 16px 10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start;}
+.tag{
+  display:inline-block;font-family:'Century Gothic','CenturyGothic','Apple Gothic',sans-serif;font-size:10px;letter-spacing:.08em;
+  text-transform:uppercase;color:#fff;padding:3px 8px;border-radius:2px;font-weight:600;
+}
+.tag.tManifestazione{background:var(--red);}
+.tag.tRiunione{background:var(--slate);}
+.tag.tEsercitazione{background:var(--teal);}
+.tag.tFormazione{background:var(--amber);color:var(--amber-text);box-shadow:0 0 0 1.5px var(--navy) inset;}
+.card-date{font-family:'Century Gothic','CenturyGothic','Apple Gothic',sans-serif;font-weight:600;font-size:17px;color:var(--navy);margin-top:6px;}
+.card-meta{font-size:12.5px;color:var(--ink-soft);margin-top:2px;}
+.alert-strip{
+  background:repeating-linear-gradient(135deg,var(--red),var(--red) 10px,var(--red-ink) 10px,var(--red-ink) 20px);
+  color:#fff;font-family:'Century Gothic','CenturyGothic','Apple Gothic',sans-serif;font-size:11.5px;letter-spacing:.08em;
+  text-transform:uppercase;font-weight:700;padding:7px 16px;
+}
+.card-body{padding:6px 16px 16px;}
+.signup-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-top:1px solid var(--paper-2);gap:10px;flex-wrap:wrap;}
+.signup-row:first-child{border-top:none;}
+.person{display:flex;align-items:center;gap:9px;}
+.badge{
+  width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  font-family:'Century Gothic','CenturyGothic','Apple Gothic',sans-serif;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;
+}
+.badge.rTutorYoung{background:var(--teal);}
+.badge.rTutorSenior{background:var(--navy);}
+.badge.rMinorenne{background:var(--amber);color:var(--amber-text);box-shadow:0 0 0 1.5px var(--navy) inset;}
+.badge.rNone{background:#8FB4BF;}
+.pname{font-size:13.5px;font-weight:600;}
+.prole{font-size:11px;color:var(--ink-soft);}
+.empty-note{font-size:12.5px;color:#7CA3AF;font-style:italic;padding:8px 0;}
+.card-actions{padding:10px 16px 16px;border-top:1px solid var(--paper-2);display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+
+select,input[type=text],input[type=date],input[type=time],input[type=password]{
+  font-family:'Century Gothic','CenturyGothic','Apple Gothic',sans-serif;font-size:13.5px;padding:8px 10px;border:1px solid var(--line);
+  border-radius:2px;background:var(--white);color:var(--ink);
+}
+button.btn{
+  font-family:'Century Gothic','CenturyGothic','Apple Gothic',sans-serif;font-weight:600;font-size:13px;padding:8px 14px;border-radius:2px;
+  border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;transition:.15s;
+}
+button.btn:hover{background:#152430;}
+button.btn.outline{background:transparent;color:var(--navy);}
+button.btn.outline:hover{background:var(--paper-2);}
+button.btn.danger{border-color:var(--red);background:transparent;color:var(--red-ink);}
+button.btn.danger:hover{background:#FBEAE7;}
+button.btn.sm{padding:5px 10px;font-size:12px;}
+
+/* ===== Coordinator area ===== */
+.login-box{max-width:340px;margin:60px auto;background:var(--white);border:1px solid var(--line);
+  border-radius:3px;padding:26px;text-align:center;}
+.login-box h2{font-family:'Century Gothic','CenturyGothic','Apple Gothic',sans-serif;text-transform:uppercase;color:var(--navy);margin:0 0 6px;font-size:18px;}
+.login-box p{font-size:12.5px;color:var(--ink-soft);margin:0 0 18px;}
+.login-box input{width:100%;margin-bottom:10px;}
+.login-box .err{color:var(--red-ink);font-size:12px;margin-top:8px;min-height:14px;}
+
+.panel{background:var(--white);border:1px solid var(--line);border-radius:3px;padding:18px;margin-bottom:20px;}
+.panel h3{font-family:'Century Gothic','CenturyGothic','Apple Gothic',sans-serif;text-transform:uppercase;font-size:15px;color:var(--navy);margin:0 0 14px;}
+.form-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+.form-row label{display:flex;flex-direction:column;font-size:11px;color:var(--ink-soft);gap:4px;font-family:'Century Gothic','CenturyGothic','Apple Gothic',sans-serif;letter-spacing:.04em;text-transform:uppercase;flex:1;min-width:130px;}
+.member-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.member-pill{background:var(--paper-2);border:1px solid var(--line);border-radius:20px;padding:5px 6px 5px 12px;
+  display:flex;align-items:center;gap:8px;font-size:12.5px;}
+.member-pill button{background:none;border:none;color:var(--red-ink);cursor:pointer;font-size:14px;padding:0 4px;}
+.topbar-actions{display:flex;justify-content:flex-end;margin-bottom:14px;}
+
+/* signup select bar */
+.signup-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+
+footer{max-width:920px;margin:30px auto 0;padding:0 20px;font-family:'Century Gothic','CenturyGothic','Apple Gothic',sans-serif;
+  font-size:10.5px;color:#7CA3AF;text-align:center;letter-spacing:.05em;}
+
+@media(max-width:560px){
+  .anpas-logo{height:40px;width:40px;}
+  .day{min-height:60px;padding:4px 3px 6px;}
+  .chip{font-size:9px;padding:1px 3px;}
+  .grid .dow{font-size:8.5px;padding:6px 0;}
+  h1.title{font-size:24px;}
+}
+</style>
+</head>
+<body>
+
+<header class="board">
+  <div class="inner">
+    <div>
+      <p class="brand-tag">Pubblica Assistenza · Gruppo Giovani</p>
+      <h1 class="title">Turni <span>AVIS</span> Corinaldo</h1>
+      <p class="subtitle">Calendario iscrizioni volontari</p>
+    </div>
+    <div class="mode-toggle">
+      <button class="mode-btn active" id="btnCalendarMode" onclick="setMode('calendar')">Calendario</button>
+      <button class="mode-btn" id="btnCoordMode" onclick="setMode('coord')">Area coordinatore</button>
+    </div>
+    <img class="anpas-logo" src="https://anpasmarche.org/wp-content/uploads/2024/11/anpas-marche-logo-120.webp" alt="Logo ANPAS Marche">
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+
+  <!-- CALENDAR VIEW -->
+  <section id="sec-calendar" class="visible">
+    <div class="cal-head">
+      <div class="cal-nav">
+        <button onclick="shiftMonth(-1)">‹</button>
+        <div class="cal-month" id="calMonthLabel"></div>
+        <button onclick="shiftMonth(1)">›</button>
+      </div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--red)"></span>Manifestazione</span>
+        <span><span class="dot" style="background:var(--slate)"></span>Riunione</span>
+        <span><span class="dot" style="background:var(--teal)"></span>Esercitazione</span>
+        <span><span class="dot" style="background:var(--amber)"></span>Formazione</span>
+      </div>
+    </div>
+    <div class="grid" id="calGrid"></div>
+
+    <p class="section-label" id="eventsListLabel">Prossimi eventi</p>
+    <div id="eventsList"></div>
+  </section>
+
+  <!-- COORDINATOR VIEW -->
+  <section id="sec-coord">
+    <div id="loginArea"></div>
+    <div id="coordArea" style="display:none;">
+      <div class="topbar-actions">
+        <button class="btn outline sm" onclick="logout()">Esci dall'area coordinatore</button>
+      </div>
+
+      <div class="panel">
+        <h3>Calendario eventi</h3>
+        <div class="cal-head">
+          <div class="cal-nav">
+            <button onclick="shiftMonth(-1)">‹</button>
+            <div class="cal-month" id="calMonthLabelCoord"></div>
+            <button onclick="shiftMonth(1)">›</button>
+          </div>
+          <div class="legend">
+            <span><span class="dot" style="background:var(--red)"></span>Manifestazione</span>
+            <span><span class="dot" style="background:var(--slate)"></span>Riunione</span>
+            <span><span class="dot" style="background:var(--teal)"></span>Esercitazione</span>
+            <span><span class="dot" style="background:var(--amber);box-shadow:0 0 0 1px var(--navy) inset;"></span>Formazione</span>
+          </div>
+        </div>
+        <div class="grid" id="calGridCoord"></div>
+        <p class="empty-note" style="margin-top:8px;">Clicca su un giorno libero per compilare la data qui sotto, oppure su un evento per modificarne i ruoli.</p>
+      </div>
+
+      <div class="panel" id="newEventPanel">
+        <h3>Nuovo evento</h3>
+        <div class="form-row">
+          <label>Attività
+            <select id="newType">
+              <option>Manifestazione</option>
+              <option>Riunione</option>
+              <option>Esercitazione</option>
+              <option>Formazione</option>
+            </select>
+          </label>
+          <label>Data
+            <input type="date" id="newDate">
+          </label>
+          <label>Ora
+            <input type="time" id="newTime" value="09:00">
+          </label>
+          <label style="flex:2;">Luogo / note
+            <input type="text" id="newLocation" placeholder="es. Piazza del Terraglio">
+          </label>
+        </div>
+        <button class="btn" onclick="createEvent()">Aggiungi evento</button>
+      </div>
+
+      <div class="panel">
+        <h3>Elenco volontari</h3>
+        <div class="form-row">
+          <label style="flex:2;">Nuovo nominativo
+            <input type="text" id="newMemberName" placeholder="Nome e cognome">
+          </label>
+        </div>
+        <button class="btn outline sm" onclick="addMember()">Aggiungi volontario</button>
+        <div class="member-list" id="memberList"></div>
+      </div>
+
+      <p class="section-label">Gestione eventi e ruoli</p>
+      <div id="coordEventsList"></div>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<footer>Gruppo Giovani Avis Corinaldo — i dati restano salvati automaticamente</footer>
+
+<script>
+const ROLES = ['Tutor Young','Tutor Senior','Minorenne'];
+const ROLE_KEY = {'Tutor Young':'rTutorYoung','Tutor Senior':'rTutorSenior','Minorenne':'rMinorenne'};
+const TYPE_KEY = {'Manifestazione':'tManifestazione','Riunione':'tRiunione','Esercitazione':'tEsercitazione','Formazione':'tFormazione'};
+const MESI = ['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
+const GIORNI = ['LUN','MAR','MER','GIO','VEN','SAB','DOM'];
+
+let events = [];
+let members = [];
+let coordPass = null;
+let isCoordLoggedIn = false;
+let currentView = new Date();
+currentView.setDate(1);
+
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+function uid(){ return 'e'+Date.now()+Math.random().toString(36).slice(2,7); }
+
+async function loadAll(){
+  try{
+    const ev = await window.storage.get('events', true);
+    events = ev ? JSON.parse(ev.value) : [];
+  }catch(e){ events = []; }
+  try{
+    const mm = await window.storage.get('members', true);
+    members = mm ? JSON.parse(mm.value) : [];
+  }catch(e){ members = []; }
+  try{
+    const pp = await window.storage.get('coordinator-pass', true);
+    coordPass = pp ? pp.value : null;
+  }catch(e){ coordPass = null; }
+  renderAll();
+}
+
+async function saveEvents(){
+  try{ await window.storage.set('events', JSON.stringify(events), true); }catch(e){ console.error('Errore salvataggio eventi', e); }
+}
+async function saveMembers(){
+  try{ await window.storage.set('members', JSON.stringify(members), true); }catch(e){ console.error('Errore salvataggio volontari', e); }
+}
+async function savePass(){
+  try{ await window.storage.set('coordinator-pass', coordPass, true); }catch(e){ console.error('Errore salvataggio password', e); }
+}
+
+function setMode(mode){
+  document.getElementById('sec-calendar').classList.toggle('visible', mode==='calendar');
+  document.getElementById('sec-coord').classList.toggle('visible', mode==='coord');
+  document.getElementById('btnCalendarMode').classList.toggle('active', mode==='calendar');
+  document.getElementById('btnCoordMode').classList.toggle('active', mode==='coord');
+  if(mode==='coord') renderCoord();
+}
+
+function shiftMonth(d){
+  currentView.setMonth(currentView.getMonth()+d);
+  renderCalendar();
+}
+
+function eventsMissingTutor(ev){
+  if(ev.type !== 'Manifestazione') return false;
+  return !ev.signups.some(s => s.role === 'Tutor Young' || s.role === 'Tutor Senior');
+}
+
+function renderAll(){
+  renderCalendar();
+  renderEventsList();
+  renderCoord();
+}
+
+function renderCalendar(){
+  buildCalendarInto('calGrid', 'calMonthLabel', false);
+  buildCalendarInto('calGridCoord', 'calMonthLabelCoord', true);
+}
+
+function buildCalendarInto(gridId, labelId, coordMode){
+  const labelEl = document.getElementById(labelId);
+  const grid = document.getElementById(gridId);
+  if(!labelEl || !grid) return;
+  labelEl.textContent = MESI[currentView.getMonth()] + ' ' + currentView.getFullYear();
+  grid.innerHTML = '';
+  GIORNI.forEach(g=>{
+    const el = document.createElement('div');
+    el.className='dow'; el.textContent=g; grid.appendChild(el);
+  });
+
+  const year = currentView.getFullYear(), month = currentView.getMonth();
+  const firstDay = new Date(year, month, 1);
+  let startOffset = firstDay.getDay()-1; if(startOffset<0) startOffset=6;
+  const daysInMonth = new Date(year, month+1, 0).getDate();
+  const daysInPrevMonth = new Date(year, month, 0).getDate();
+
+  const cells = [];
+  for(let i=startOffset;i>0;i--) cells.push({n: daysInPrevMonth-i+1, other:true});
+  for(let d=1; d<=daysInMonth; d++) cells.push({n:d, other:false, date: new Date(year,month,d)});
+  while(cells.length % 7 !== 0) cells.push({n: cells.length, other:true});
+
+  cells.forEach(c=>{
+    const el = document.createElement('div');
+    el.className = 'day' + (c.other?' other':'');
+    if(!c.other){
+      const dstr = c.date.toISOString().slice(0,10);
+      if(dstr === todayStr()) el.classList.add('today');
+      if(coordMode){ el.style.cursor='pointer'; el.title='Clicca per usare questa data nel nuovo evento'; }
+      const num = document.createElement('div'); num.className='num'; num.textContent=c.n;
+      el.appendChild(num);
+      const dayEvents = events.filter(e=>e.date===dstr).sort((a,b)=>a.time.localeCompare(b.time));
+      dayEvents.forEach(ev=>{
+        const chip = document.createElement('div');
+        chip.className = 'chip ' + TYPE_KEY[ev.type] + (eventsMissingTutor(ev)?' warn':'');
+        chip.textContent = ev.type;
+        chip.title = ev.type + ' · ' + ev.time;
+        chip.onclick = (e)=>{ e.stopPropagation(); coordMode ? scrollToEventCoord(ev.id) : scrollToEvent(ev.id); };
+        el.appendChild(chip);
+      });
+      if(coordMode){
+        el.onclick = ()=> selectDateForNewEvent(dstr);
+      }
+    } else {
+      el.innerHTML = '<div class="num">'+c.n+'</div>';
+    }
+    grid.appendChild(el);
+  });
+}
+
+function selectDateForNewEvent(dstr){
+  const input = document.getElementById('newDate');
+  input.value = dstr;
+  const panel = document.getElementById('newEventPanel');
+  panel.scrollIntoView({behavior:'smooth', block:'center'});
+  panel.style.outline='2px solid var(--red)';
+  setTimeout(()=>panel.style.outline='none',1200);
+}
+
+function scrollToEvent(id){
+  const el = document.getElementById('card-'+id);
+  if(el){ el.scrollIntoView({behavior:'smooth', block:'center'}); el.style.outline='2px solid var(--red)'; setTimeout(()=>el.style.outline='none',1200); }
+}
+
+function scrollToEventCoord(id){
+  const el = document.getElementById('ccard-'+id);
+  if(el){ el.scrollIntoView({behavior:'smooth', block:'center'}); el.style.outline='2px solid var(--red)'; setTimeout(()=>el.style.outline='none',1200); }
+}
+
+function fmtDate(dstr){
+  const d = new Date(dstr+'T00:00:00');
+  const giorni = ['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
+  return giorni[d.getDay()] + ' ' + d.getDate() + ' ' + MESI[d.getMonth()] + ' ' + d.getFullYear();
+}
+
+function renderEventsList(){
+  const list = document.getElementById('eventsList');
+  list.innerHTML = '';
+  const upcoming = events.filter(e=>e.date >= todayStr()).sort((a,b)=> (a.date+a.time).localeCompare(b.date+b.time));
+  if(upcoming.length===0){
+    list.innerHTML = '<p class="empty-note">Nessun evento in programma al momento.</p>';
+    return;
+  }
+  upcoming.forEach(ev=>{
+    list.appendChild(buildEventCard(ev, true));
+  });
+}
+
+function buildEventCard(ev, publicMode){
+  const card = document.createElement('div');
+  card.className = 'card'; card.id = 'card-'+ev.id;
+
+  const head = document.createElement('div'); head.className='card-head';
+  const left = document.createElement('div');
+  const tag = document.createElement('span'); tag.className='tag '+TYPE_KEY[ev.type]; tag.textContent=ev.type;
+  left.appendChild(tag);
+  const dateEl = document.createElement('div'); dateEl.className='card-date'; dateEl.textContent = fmtDate(ev.date) + ' · ' + ev.time;
+  left.appendChild(dateEl);
+  if(ev.location){ const meta = document.createElement('div'); meta.className='card-meta'; meta.textContent = ev.location; left.appendChild(meta); }
+  head.appendChild(left);
+  card.appendChild(head);
+
+  if(eventsMissingTutor(ev)){
+    const strip = document.createElement('div'); strip.className='alert-strip';
+    strip.textContent = '⚠ Tutors non presenti';
+    card.appendChild(strip);
+  }
+
+  const body = document.createElement('div'); body.className='card-body';
+  if(ev.signups.length===0){
+    body.innerHTML = '<p class="empty-note">Nessun volontario iscritto.</p>';
+  } else {
+    ev.signups.forEach(s=>{
+      const row = document.createElement('div'); row.className='signup-row';
+      const person = document.createElement('div'); person.className='person';
+      const badge = document.createElement('span');
+      badge.className = 'badge ' + (s.role ? ROLE_KEY[s.role] : 'rNone');
+      badge.textContent = s.role ? s.role.split(' ').map(w=>w[0]).join('') : '?';
+      person.appendChild(badge);
+      const nameWrap = document.createElement('div');
+      nameWrap.innerHTML = '<div class="pname">'+escapeHtml(s.name)+'</div><div class="prole">'+(s.role || 'Ruolo da assegnare')+'</div>';
+      person.appendChild(nameWrap);
+      row.appendChild(person);
+      body.appendChild(row);
+    });
+  }
+  card.appendChild(body);
+
+  if(publicMode){
+    const actions = document.createElement('div'); actions.className='card-actions';
+    const already = ev.signups.some(s=>s.name === currentSelectedMember());
+    const bar = document.createElement('div'); bar.className='signup-bar';
+    const sel = document.createElement('select'); sel.id='sel-'+ev.id;
+    sel.innerHTML = '<option value="">Scegli il tuo nome…</option>' + members.map(m=>'<option value="'+escapeHtml(m)+'">'+escapeHtml(m)+'</option>').join('');
+    bar.appendChild(sel);
+    const btnJoin = document.createElement('button'); btnJoin.className='btn sm'; btnJoin.textContent='Iscriviti';
+    btnJoin.onclick = ()=> signUp(ev.id, sel.value);
+    bar.appendChild(btnJoin);
+    const btnLeave = document.createElement('button'); btnLeave.className='btn outline sm'; btnLeave.textContent='Annulla iscrizione';
+    btnLeave.onclick = ()=> cancelSignUp(ev.id, sel.value);
+    bar.appendChild(btnLeave);
+    actions.appendChild(bar);
+    if(members.length===0){
+      actions.innerHTML = '<p class="empty-note">Il coordinatore non ha ancora aggiunto volontari all\\'elenco.</p>';
+    }
+    card.appendChild(actions);
+  }
+
+  return card;
+}
+
+function currentSelectedMember(){ return ''; }
+function escapeHtml(s){ return s.replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+async function signUp(eventId, name){
+  if(!name){ alert('Seleziona prima il tuo nome dall\\'elenco.'); return; }
+  const ev = events.find(e=>e.id===eventId);
+  if(!ev) return;
+  if(ev.signups.some(s=>s.name===name)){ alert('Sei già iscritto a questo evento.'); return; }
+  ev.signups.push({name, role:null});
+  await saveEvents();
+  renderAll();
+}
+async function cancelSignUp(eventId, name){
+  if(!name){ alert('Seleziona il tuo nome per annullare l\\'iscrizione.'); return; }
+  const ev = events.find(e=>e.id===eventId);
+  if(!ev) return;
+  ev.signups = ev.signups.filter(s=>s.name!==name);
+  await saveEvents();
+  renderAll();
+}
+
+/* ===== Coordinator ===== */
+function renderCoord(){
+  const loginArea = document.getElementById('loginArea');
+  const coordArea = document.getElementById('coordArea');
+  if(isCoordLoggedIn){
+    loginArea.style.display='none';
+    coordArea.style.display='block';
+    renderMemberList();
+    renderCoordEvents();
+    return;
+  }
+  coordArea.style.display='none';
+  loginArea.style.display='block';
+
+  if(coordPass === null){
+    loginArea.innerHTML = `
+      <div class="login-box">
+        <h2>Imposta password</h2>
+        <p>Nessuna password è ancora stata impostata per l'area coordinatore. Sceglila ora.</p>
+        <input type="password" id="setPassInput" placeholder="Nuova password">
+        <button class="btn" style="width:100%;" onclick="setInitialPassword()">Imposta e accedi</button>
+        <div class="err" id="loginErr"></div>
+      </div>`;
+  } else {
+    loginArea.innerHTML = `
+      <div class="login-box">
+        <h2>Area coordinatore</h2>
+        <p>Inserisci la password per gestire eventi e ruoli.</p>
+        <input type="password" id="loginPassInput" placeholder="Password">
+        <button class="btn" style="width:100%;" onclick="tryLogin()">Accedi</button>
+        <div class="err" id="loginErr"></div>
+      </div>`;
+    document.getElementById('loginPassInput').addEventListener('keydown', e=>{ if(e.key==='Enter') tryLogin(); });
+  }
+}
+
+async function setInitialPassword(){
+  const v = document.getElementById('setPassInput').value.trim();
+  if(v.length<4){ document.getElementById('loginErr').textContent='La password deve avere almeno 4 caratteri.'; return; }
+  coordPass = v;
+  await savePass();
+  isCoordLoggedIn = true;
+  renderCoord();
+}
+function tryLogin(){
+  const v = document.getElementById('loginPassInput').value;
+  if(v === coordPass){ isCoordLoggedIn = true; renderCoord(); }
+  else document.getElementById('loginErr').textContent='Password errata.';
+}
+function logout(){ isCoordLoggedIn = false; renderCoord(); }
+
+async function createEvent(){
+  const type = document.getElementById('newType').value;
+  const date = document.getElementById('newDate').value;
+  const time = document.getElementById('newTime').value || '09:00';
+  const location = document.getElementById('newLocation').value.trim();
+  if(!date){ alert('Seleziona una data per l\\'evento.'); return; }
+  events.push({id:uid(), type, date, time, location, signups:[]});
+  document.getElementById('newDate').value='';
+  document.getElementById('newLocation').value='';
+  await saveEvents();
+  renderAll();
+}
+
+async function deleteEvent(id){
+  if(!confirm('Eliminare questo evento e tutte le iscrizioni collegate?')) return;
+  events = events.filter(e=>e.id!==id);
+  await saveEvents();
+  renderAll();
+}
+
+async function addMember(){
+  const input = document.getElementById('newMemberName');
+  const name = input.value.trim();
+  if(!name) return;
+  if(members.includes(name)){ alert('Questo volontario è già in elenco.'); return; }
+  members.push(name);
+  input.value='';
+  await saveMembers();
+  renderAll();
+}
+async function removeMember(name){
+  if(!confirm('Rimuovere '+name+' dall\\'elenco volontari?')) return;
+  members = members.filter(m=>m!==name);
+  await saveMembers();
+  renderAll();
+}
+
+function renderMemberList(){
+  const el = document.getElementById('memberList');
+  el.innerHTML = '';
+  if(members.length===0){ el.innerHTML = '<p class="empty-note">Nessun volontario in elenco.</p>'; return; }
+  members.forEach(m=>{
+    const pill = document.createElement('div'); pill.className='member-pill';
+    pill.innerHTML = '<span>'+escapeHtml(m)+'</span>';
+    const rm = document.createElement('button'); rm.textContent='✕';
+    rm.onclick = ()=> removeMember(m);
+    pill.appendChild(rm);
+    el.appendChild(pill);
+  });
+}
+
+function renderCoordEvents(){
+  const list = document.getElementById('coordEventsList');
+  list.innerHTML = '';
+  const sorted = [...events].sort((a,b)=> (a.date+a.time).localeCompare(b.date+b.time));
+  if(sorted.length===0){ list.innerHTML = '<p class="empty-note">Nessun evento creato.</p>'; return; }
+  sorted.forEach(ev=>{
+    const card = document.createElement('div'); card.className='card'; card.id='ccard-'+ev.id;
+    const head = document.createElement('div'); head.className='card-head';
+    const left = document.createElement('div');
+    const tag = document.createElement('span'); tag.className='tag '+TYPE_KEY[ev.type]; tag.textContent=ev.type;
+    left.appendChild(tag);
+    const dateEl = document.createElement('div'); dateEl.className='card-date'; dateEl.textContent = fmtDate(ev.date) + ' · ' + ev.time;
+    left.appendChild(dateEl);
+    if(ev.location){ const meta = document.createElement('div'); meta.className='card-meta'; meta.textContent = ev.location; left.appendChild(meta); }
+    head.appendChild(left);
+    const delBtn = document.createElement('button'); delBtn.className='btn danger sm'; delBtn.textContent='Elimina evento';
+    delBtn.onclick = ()=> deleteEvent(ev.id);
+    head.appendChild(delBtn);
+    card.appendChild(head);
+
+    if(eventsMissingTutor(ev)){
+      const strip = document.createElement('div'); strip.className='alert-strip';
+      strip.textContent = '⚠ Tutors non presenti';
+      card.appendChild(strip);
+    }
+
+    const body = document.createElement('div'); body.className='card-body';
+    if(ev.signups.length===0){
+      body.innerHTML = '<p class="empty-note">Nessun volontario iscritto a questo evento.</p>';
+    } else {
+      ev.signups.forEach((s,idx)=>{
+        const row = document.createElement('div'); row.className='signup-row';
+        const person = document.createElement('div'); person.className='person';
+        const badge = document.createElement('span');
+        badge.className = 'badge ' + (s.role ? ROLE_KEY[s.role] : 'rNone');
+        badge.textContent = s.role ? s.role.split(' ').map(w=>w[0]).join('') : '?';
+        person.appendChild(badge);
+        const nameWrap = document.createElement('div');
+        nameWrap.innerHTML = '<div class="pname">'+escapeHtml(s.name)+'</div>';
+        person.appendChild(nameWrap);
+        row.appendChild(person);
+
+        const controls = document.createElement('div'); controls.style.display='flex'; controls.style.gap='8px'; controls.style.alignItems='center';
+        const roleSel = document.createElement('select');
+        roleSel.innerHTML = '<option value="">Ruolo da assegnare</option>' + ROLES.map(r=>'<option value="'+r+'"'+(s.role===r?' selected':'')+'>'+r+'</option>').join('');
+        roleSel.onchange = ()=> assignRole(ev.id, idx, roleSel.value);
+        controls.appendChild(roleSel);
+        const rmBtn = document.createElement('button'); rmBtn.className='btn outline sm'; rmBtn.textContent='Rimuovi';
+        rmBtn.onclick = ()=> removeSignup(ev.id, idx);
+        controls.appendChild(rmBtn);
+        row.appendChild(controls);
+
+        body.appendChild(row);
+      });
+    }
+    card.appendChild(body);
+    list.appendChild(card);
+  });
+}
+
+async function assignRole(eventId, idx, role){
+  const ev = events.find(e=>e.id===eventId);
+  if(!ev) return;
+  ev.signups[idx].role = role || null;
+  await saveEvents();
+  renderAll();
+}
+async function removeSignup(eventId, idx){
+  const ev = events.find(e=>e.id===eventId);
+  if(!ev) return;
+  ev.signups.splice(idx,1);
+  await saveEvents();
+  renderAll();
+}
+
+loadAll();
+</script>
+</body>
+</html>
